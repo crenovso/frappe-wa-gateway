@@ -1,0 +1,36 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "field:phone_number",
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "phone_number", "wa_name", "company", "language", "linked_user",
+    "cb1", "total_conversations", "total_records_created", "last_active", "is_blocked"
+  ],
+  "fields": [
+    {"fieldname": "phone_number", "fieldtype": "Data", "label": "Phone Number", "unique": 1, "reqd": 1, "in_list_view": 1},
+    {"fieldname": "wa_name", "fieldtype": "Data", "label": "WhatsApp Name", "in_list_view": 1},
+    {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "in_list_view": 1, "description": "Assign contact to a company to filter available forms"},
+    {"fieldname": "language", "fieldtype": "Select", "label": "Preferred Language", "options": "\nar\nen", "in_list_view": 1},
+    {"fieldname": "linked_user", "fieldtype": "Link", "label": "Linked Frappe User", "options": "User"},
+    {"fieldname": "cb1", "fieldtype": "Column Break"},
+    {"fieldname": "total_conversations", "fieldtype": "Int", "label": "Total Conversations", "read_only": 1, "default": "0"},
+    {"fieldname": "total_records_created", "fieldtype": "Int", "label": "Records Created", "read_only": 1, "default": "0"},
+    {"fieldname": "last_active", "fieldtype": "Datetime", "label": "Last Active", "read_only": 1},
+    {"fieldname": "is_blocked", "fieldtype": "Check", "label": "Blocked"}
+  ],
+  "index_web_pages_for_search": 0,
+  "links": [],
+  "modified": "2024-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "WhatsApp Gateway",
+  "name": "WhatsApp Contact",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [{"create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1}],
+  "sort_field": "last_active",
+  "sort_order": "DESC",
+  "track_changes": 0
+}

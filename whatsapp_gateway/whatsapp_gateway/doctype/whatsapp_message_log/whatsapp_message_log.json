@@ -1,0 +1,50 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "format:WA-MSG-{######}",
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "direction", "phone_number", "wa_message_id", "conversation",
+    "cb1", "message_type", "status", "timestamp",
+    "sb_content", "content_text", "content_json",
+    "sb_media", "media_id", "media_url", "media_mime_type", "attached_file",
+    "sb_meta", "error_message"
+  ],
+  "fields": [
+    {"fieldname": "direction", "fieldtype": "Select", "label": "Direction", "options": "inbound\noutbound", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1, "columns": 1},
+    {"fieldname": "phone_number", "fieldtype": "Data", "label": "Phone Number", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1, "columns": 2},
+    {"fieldname": "wa_message_id", "fieldtype": "Data", "label": "WA Message ID"},
+    {"fieldname": "conversation", "fieldtype": "Link", "label": "Conversation", "options": "WhatsApp Conversation", "in_list_view": 1, "columns": 2},
+    {"fieldname": "cb1", "fieldtype": "Column Break"},
+    {"fieldname": "message_type", "fieldtype": "Select", "label": "Type", "options": "text\ninteractive_button\ninteractive_list\naudio\nimage\ndocument\nlocation\ntemplate\nreaction", "in_list_view": 1, "columns": 1},
+    {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "sent\ndelivered\nread\nfailed\nreceived", "default": "sent", "in_list_view": 1, "in_standard_filter": 1, "columns": 1},
+    {"fieldname": "timestamp", "fieldtype": "Datetime", "label": "Timestamp", "in_list_view": 1, "columns": 2},
+
+    {"fieldname": "sb_content", "fieldtype": "Section Break", "label": "Content"},
+    {"fieldname": "content_text", "fieldtype": "Long Text", "label": "Text Content"},
+    {"fieldname": "content_json", "fieldtype": "JSON", "label": "Full Payload"},
+
+    {"fieldname": "sb_media", "fieldtype": "Section Break", "label": "Media", "collapsible": 1},
+    {"fieldname": "media_id", "fieldtype": "Data", "label": "Media ID"},
+    {"fieldname": "media_url", "fieldtype": "Data", "label": "Media URL"},
+    {"fieldname": "media_mime_type", "fieldtype": "Data", "label": "MIME Type"},
+    {"fieldname": "attached_file", "fieldtype": "Attach", "label": "Saved File"},
+
+    {"fieldname": "sb_meta", "fieldtype": "Section Break", "label": "Error", "collapsible": 1},
+    {"fieldname": "error_message", "fieldtype": "Small Text", "label": "Error Message"}
+  ],
+  "index_web_pages_for_search": 0,
+  "links": [],
+  "modified": "2024-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "WhatsApp Gateway",
+  "name": "WhatsApp Message Log",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [{"read": 1, "role": "System Manager", "export": 1}],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 0
+}

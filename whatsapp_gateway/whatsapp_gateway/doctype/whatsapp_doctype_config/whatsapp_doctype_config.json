@@ -1,0 +1,46 @@
+{
+  "actions": [],
+  "allow_rename": 1,
+  "autoname": "format:WA-CFG-{#####}",
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "doctype_name", "enabled", "company", "cb1", "label_ar", "label_en",
+    "sb_greeting", "greeting_message_ar", "greeting_message_en",
+    "sb_fields", "auto_generate_btn", "fields_config",
+    "sb_completion", "completion_message_ar", "completion_message_en"
+  ],
+  "fields": [
+    {"fieldname": "doctype_name", "fieldtype": "Link", "label": "DocType", "options": "DocType", "reqd": 1, "in_list_view": 1},
+    {"fieldname": "enabled", "fieldtype": "Check", "label": "Enabled", "default": "1", "in_list_view": 1},
+    {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "in_list_view": 1, "description": "If set, this config is company-specific. The company is auto-set on created records."},
+    {"fieldname": "cb1", "fieldtype": "Column Break"},
+    {"fieldname": "label_ar", "fieldtype": "Data", "label": "Arabic Label", "in_list_view": 1, "description": "Name shown in WhatsApp list"},
+    {"fieldname": "label_en", "fieldtype": "Data", "label": "English Label", "in_list_view": 1},
+
+    {"fieldname": "sb_greeting", "fieldtype": "Section Break", "label": "Scenario Messages", "collapsible": 1},
+    {"fieldname": "greeting_message_ar", "fieldtype": "Small Text", "label": "Greeting (Arabic)", "description": "Sent when user selects this form. Supports {doctype_label}"},
+    {"fieldname": "greeting_message_en", "fieldtype": "Small Text", "label": "Greeting (English)"},
+
+    {"fieldname": "sb_fields", "fieldtype": "Section Break", "label": "Fields Configuration"},
+    {"fieldname": "auto_generate_btn", "fieldtype": "Button", "label": "Auto-Generate Fields from DocType", "description": "Reads the DocType meta and auto-fills the fields table with smart Arabic/English questions"},
+    {"fieldname": "fields_config", "fieldtype": "Table", "label": "Fields", "options": "WhatsApp Field Config"},
+
+    {"fieldname": "sb_completion", "fieldtype": "Section Break", "label": "Completion Messages", "collapsible": 1},
+    {"fieldname": "completion_message_ar", "fieldtype": "Small Text", "label": "Completion (Arabic)", "description": "Sent after record is created. Supports {record_name} and {record_id}"},
+    {"fieldname": "completion_message_en", "fieldtype": "Small Text", "label": "Completion (English)"}
+  ],
+  "index_web_pages_for_search": 0,
+  "links": [],
+  "modified": "2024-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "WhatsApp Gateway",
+  "name": "WhatsApp DocType Config",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [{"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1}],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

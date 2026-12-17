@@ -1,0 +1,47 @@
+{
+  "actions": [],
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "fieldname", "fieldtype_display", "label_ar", "label_en", "display_order",
+    "cb1", "is_required", "skip_field", "default_value",
+    "sb_hint", "hint_ar", "hint_en",
+    "sb_validation", "validation_regex", "validation_message_ar", "validation_message_en",
+    "sb_link", "link_filters_json"
+  ],
+  "fields": [
+    {"fieldname": "fieldname", "fieldtype": "Data", "in_list_view": 1, "label": "Field Name", "reqd": 1, "columns": 2},
+    {"fieldname": "fieldtype_display", "fieldtype": "Data", "in_list_view": 1, "label": "Type", "read_only": 1, "columns": 1},
+    {"fieldname": "label_ar", "fieldtype": "Data", "in_list_view": 1, "label": "Arabic Question", "columns": 3},
+    {"fieldname": "label_en", "fieldtype": "Data", "in_list_view": 1, "label": "English Question", "columns": 3},
+    {"fieldname": "display_order", "fieldtype": "Int", "in_list_view": 1, "label": "Order", "reqd": 1, "columns": 1},
+    {"fieldname": "cb1", "fieldtype": "Column Break"},
+    {"fieldname": "is_required", "fieldtype": "Check", "label": "Required", "default": "1"},
+    {"fieldname": "skip_field", "fieldtype": "Check", "label": "Skip Field"},
+    {"fieldname": "default_value", "fieldtype": "Small Text", "label": "Default Value", "description": "Auto-fill with this value. Supports: {phone} for user phone, {today} for current date, {now} for current datetime"},
+
+    {"fieldname": "sb_hint", "fieldtype": "Section Break", "label": "Hints", "collapsible": 1},
+    {"fieldname": "hint_ar", "fieldtype": "Data", "label": "Hint (Arabic)", "description": "Extra help shown below the question"},
+    {"fieldname": "hint_en", "fieldtype": "Data", "label": "Hint (English)"},
+
+    {"fieldname": "sb_validation", "fieldtype": "Section Break", "label": "Validation", "collapsible": 1},
+    {"fieldname": "validation_regex", "fieldtype": "Data", "label": "Validation Regex"},
+    {"fieldname": "validation_message_ar", "fieldtype": "Data", "label": "Validation Error (Arabic)"},
+    {"fieldname": "validation_message_en", "fieldtype": "Data", "label": "Validation Error (English)"},
+
+    {"fieldname": "sb_link", "fieldtype": "Section Break", "label": "Link Field Filters", "collapsible": 1},
+    {"fieldname": "link_filters_json", "fieldtype": "Small Text", "label": "Link Filters (JSON)", "description": "Filter linked DocType results. Example: {\"status\": \"Active\"}"}
+  ],
+  "index_web_pages_for_search": 0,
+  "istable": 1,
+  "links": [],
+  "modified": "2024-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "WhatsApp Gateway",
+  "name": "WhatsApp Field Config",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "display_order",
+  "sort_order": "ASC"
+}

@@ -1,0 +1,10 @@
+include MANIFEST.in
+include requirements.txt
+include *.md
+include *.py
+include *.txt
+recursive-include whatsapp_gateway *.py
+recursive-include whatsapp_gateway *.json
+recursive-include whatsapp_gateway *.html
+recursive-include whatsapp_gateway *.css
+recursive-include whatsapp_gateway *.js

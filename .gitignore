@@ -1,0 +1,81 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+
+# ---------- Virtual envs ----------
+.env
+.envrc
+env/
+venv/
+.venv/
+ENV/
+
+# ---------- Secrets / local config ----------
+# NEVER commit these — anything that looks like real credentials belongs in Frappe Settings or env vars
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+*.secret
+*.secrets
+secrets/
+.env.*
+!.env.example
+
+# ---------- Frappe / Bench ----------
+*.pyc
+node_modules/
+sites/
+logs/
+*.log
+bench.config
+config/
+
+# ---------- IDE / editor ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime-*
+.project
+.pydevproject
+
+# ---------- OS ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ---------- Archives (do not ship binary dumps) ----------
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+
+# ---------- Test / coverage ----------
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+coverage.xml
+*.cover
+
+# ---------- Scratch ----------
+scratch/
+tmp/
+TODO.local.md
+NOTES.local.md

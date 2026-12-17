@@ -1,0 +1,63 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "format:WA-CONV-{#####}",
+  "creation": "2024-01-01 00:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "phone_number", "contact_name", "company", "wa_message_id", "status", "state",
+    "cb1", "target_doctype", "config_name", "current_field_index", "language", "retry_count",
+    "sb_data", "collected_data",
+    "sb_result", "created_record_doctype", "created_record",
+    "sb_timing", "started_at", "completed_at", "duration_seconds",
+    "sb_chat", "chat_html",
+    "sb_log", "conversation_log"
+  ],
+  "fields": [
+    {"fieldname": "phone_number", "fieldtype": "Data", "label": "Phone Number", "reqd": 1, "in_list_view": 1, "in_standard_filter": 1, "columns": 2},
+    {"fieldname": "contact_name", "fieldtype": "Data", "label": "Contact Name", "read_only": 1, "in_list_view": 1, "columns": 2},
+    {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "in_list_view": 1, "in_standard_filter": 1},
+    {"fieldname": "wa_message_id", "fieldtype": "Data", "label": "WA Message ID", "hidden": 1},
+    {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "active\ncompleted\ncancelled\nexpired\nerror", "default": "active", "in_list_view": 1, "in_standard_filter": 1, "columns": 1},
+    {"fieldname": "state", "fieldtype": "Select", "label": "State", "options": "AWAITING_DOCTYPE_SELECTION\nCOLLECTING_FIELDS\nAWAITING_CONFIRMATION\nCOMPLETED\nCANCELLED", "default": "AWAITING_DOCTYPE_SELECTION", "in_list_view": 1, "columns": 2},
+    {"fieldname": "cb1", "fieldtype": "Column Break"},
+    {"fieldname": "target_doctype", "fieldtype": "Link", "label": "Target DocType", "options": "DocType", "in_list_view": 1, "in_standard_filter": 1},
+    {"fieldname": "config_name", "fieldtype": "Link", "label": "Config", "options": "WhatsApp DocType Config"},
+    {"fieldname": "current_field_index", "fieldtype": "Int", "label": "Current Field Index", "default": "0"},
+    {"fieldname": "language", "fieldtype": "Select", "label": "Language", "options": "ar\nen", "default": "ar"},
+    {"fieldname": "retry_count", "fieldtype": "Int", "label": "Retry Count (current field)", "default": "0"},
+
+    {"fieldname": "sb_data", "fieldtype": "Section Break", "label": "Collected Data"},
+    {"fieldname": "collected_data", "fieldtype": "JSON", "label": "Collected Data"},
+
+    {"fieldname": "sb_result", "fieldtype": "Section Break", "label": "Result"},
+    {"fieldname": "created_record_doctype", "fieldtype": "Link", "label": "Created Record DocType", "options": "DocType"},
+    {"fieldname": "created_record", "fieldtype": "Dynamic Link", "label": "Created Record", "options": "created_record_doctype"},
+
+    {"fieldname": "sb_timing", "fieldtype": "Section Break", "label": "Timing"},
+    {"fieldname": "started_at", "fieldtype": "Datetime", "label": "Started At"},
+    {"fieldname": "completed_at", "fieldtype": "Datetime", "label": "Completed At"},
+    {"fieldname": "duration_seconds", "fieldtype": "Int", "label": "Duration (seconds)", "read_only": 1},
+
+    {"fieldname": "sb_chat", "fieldtype": "Section Break", "label": "Chat View"},
+    {"fieldname": "chat_html", "fieldtype": "HTML", "label": "Chat"},
+
+    {"fieldname": "sb_log", "fieldtype": "Section Break", "label": "Raw Log", "collapsible": 1},
+    {"fieldname": "conversation_log", "fieldtype": "JSON", "label": "Log"}
+  ],
+  "index_web_pages_for_search": 0,
+  "links": [
+    {"group": "Messages", "link_doctype": "WhatsApp Message Log", "link_fieldname": "conversation"}
+  ],
+  "modified": "2024-01-01 00:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "WhatsApp Gateway",
+  "name": "WhatsApp Conversation",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [{"create": 1, "delete": 1, "email": 1, "export": 1, "print": 1, "read": 1, "report": 1, "role": "System Manager", "share": 1, "write": 1}],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "track_changes": 1
+}
