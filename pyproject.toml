@@ -1,0 +1,51 @@
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "whatsapp_gateway"
+version = "1.3.1"
+description = "Create Frappe/ERPNext records by sending WhatsApp messages (text + voice). Frappe v15 & v16."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+    { name = "Crenov Solution", email = "support@crenovso.com" },
+]
+keywords = [
+    "frappe",
+    "erpnext",
+    "whatsapp",
+    "whatsapp-cloud-api",
+    "meta-api",
+    "chatbot",
+    "crm",
+    "arabic",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "faster-whisper>=0.10.0",
+    "pydub>=0.25.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/crenovso/frappe-wa-gateway"
+Documentation = "https://github.com/crenovso/frappe-wa-gateway#readme"
+Repository = "https://github.com/crenovso/frappe-wa-gateway"
+Issues = "https://github.com/crenovso/frappe-wa-gateway/issues"
+Changelog = "https://github.com/crenovso/frappe-wa-gateway/blob/main/CHANGELOG.md"
+
+[tool.flit.module]
+name = "whatsapp_gateway"

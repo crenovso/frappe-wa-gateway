@@ -1,0 +1,55 @@
+{
+  "doctype": "WhatsApp DocType Config",
+  "doctype_name": "ToDo",
+  "enabled": 1,
+  "label_ar": "مهمة جديدة",
+  "label_en": "New ToDo",
+  "greeting_message_ar": "تمام 📝 اكتب المهمة وأنا أسجلها.",
+  "greeting_message_en": "Sure 📝 Tell me the task and I'll log it.",
+  "completion_message_ar": "✅ المهمة اتسجلت: {record_id}",
+  "completion_message_en": "✅ Task logged: {record_id}",
+  "fields_config": [
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "description",
+      "fieldtype_display": "Text Editor",
+      "label_ar": "إيه المهمة؟",
+      "label_en": "What's the task?",
+      "display_order": 1,
+      "is_required": 1,
+      "hint_ar": "تقدر تبعتها voice وأنا أكتبها.",
+      "hint_en": "You can send a voice note — I'll transcribe it."
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "priority",
+      "fieldtype_display": "Select",
+      "label_ar": "الأولوية؟",
+      "label_en": "Priority?",
+      "display_order": 2,
+      "is_required": 1,
+      "default_value": "Medium"
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "date",
+      "fieldtype_display": "Date",
+      "label_ar": "ميعاد التسليم؟",
+      "label_en": "Due date?",
+      "display_order": 3,
+      "is_required": 0,
+      "default_value": "{today}",
+      "hint_ar": "اكتب التاريخ كده: 2026-01-15 — أو سيبه زي ما هو للنهاردة.",
+      "hint_en": "Format: 2026-01-15 — or leave for today."
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "allocated_to",
+      "fieldtype_display": "Link",
+      "label_ar": "موكّلها لمين؟ (اختياري)",
+      "label_en": "Assign to? (optional)",
+      "display_order": 4,
+      "is_required": 0
+    }
+  ]
+}

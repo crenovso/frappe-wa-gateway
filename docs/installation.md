@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Frappe Bench with **Frappe v15** installed
+- Frappe Bench with **Frappe v15 or v16** installed
 - Python 3.10+ in the bench env
 - A Meta Business account (free) with a WhatsApp Business Cloud API app
 

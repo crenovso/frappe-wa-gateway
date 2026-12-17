@@ -1,0 +1,76 @@
+{
+  "doctype": "WhatsApp DocType Config",
+  "doctype_name": "Lead",
+  "enabled": 1,
+  "label_ar": "ليد جديد",
+  "label_en": "New Lead",
+  "greeting_message_ar": "تمام 👌 هسألك شوية أسئلة بسيطة عشان نسجّل الليد. ممكن تلغي في أي وقت بـ (إلغاء).",
+  "greeting_message_en": "Great 👌 I'll ask a few quick questions to log the lead. Type (cancel) anytime to stop.",
+  "completion_message_ar": "✅ تم تسجيل الليد: {record_id}\nشكراً لإنجازك 🌟",
+  "completion_message_en": "✅ Lead created: {record_id}\nThanks for your work 🌟",
+  "fields_config": [
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "lead_name",
+      "fieldtype_display": "Data",
+      "label_ar": "اسم الليد؟",
+      "label_en": "Lead name?",
+      "display_order": 1,
+      "is_required": 1
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "mobile_no",
+      "fieldtype_display": "Data",
+      "label_ar": "رقم الموبايل؟",
+      "label_en": "Mobile number?",
+      "display_order": 2,
+      "is_required": 1,
+      "hint_ar": "مثال: 01012345678",
+      "hint_en": "e.g. +201012345678",
+      "validation_regex": "^\\+?[0-9\\s\\-]{8,20}$",
+      "validation_message_ar": "الرقم شكله مش سليم، حاول تاني.",
+      "validation_message_en": "That doesn't look like a valid number, try again."
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "company_name",
+      "fieldtype_display": "Data",
+      "label_ar": "اسم الشركة؟ (اختياري)",
+      "label_en": "Company name? (optional)",
+      "display_order": 3,
+      "is_required": 0
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "email_id",
+      "fieldtype_display": "Data",
+      "label_ar": "الإيميل؟ (اختياري)",
+      "label_en": "Email? (optional)",
+      "display_order": 4,
+      "is_required": 0,
+      "validation_regex": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "validation_message_ar": "صيغة الإيميل مش سليمة.",
+      "validation_message_en": "Email format doesn't look right."
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "source",
+      "fieldtype_display": "Link",
+      "label_ar": "مصدر الليد؟",
+      "label_en": "Lead source?",
+      "display_order": 5,
+      "is_required": 0,
+      "default_value": "Walk In"
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "notes",
+      "fieldtype_display": "Small Text",
+      "label_ar": "في أي ملاحظات تحب تضيفها؟ (اختياري — تقدر تبعتها voice)",
+      "label_en": "Any notes to add? (optional — a voice note works too)",
+      "display_order": 6,
+      "is_required": 0
+    }
+  ]
+}

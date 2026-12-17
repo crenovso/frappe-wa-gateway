@@ -1,12 +1,12 @@
 # frappe-wa-gateway
 
-> Create Frappe/ERPNext records by sending WhatsApp messages. No web UI needed.
+> Create Frappe/ERPNext records by sending WhatsApp messages. No web UI needed. **Frappe v15 & v16.**
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Frappe](https://img.shields.io/badge/Frappe-v15-blue)](https://frappeframework.com/)
+[![Frappe](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-blue)](https://frappeframework.com/)
 [![Status](https://img.shields.io/badge/status-beta-orange)]()
 
-A Frappe v15 app that turns any DocType into a conversational WhatsApp form. Users reply to a message, the bot asks each field with buttons or text, and a Frappe record is created at the end.
+A Frappe **v15 / v16** app that turns any DocType into a conversational WhatsApp form. Users reply to a message, the bot asks each field with buttons or text, and a Frappe record is created at the end.
 
 ---
 
@@ -68,7 +68,7 @@ Field teams, drivers, clinic staff, and salespeople rarely open ERP screens. The
 
 ## Requirements
 
-- Frappe **v15** (ERPNext optional)
+- Frappe **v15 or v16** (ERPNext optional, Frappe CRM optional — the app detects both)
 - Python 3.10+
 - A Meta Business account with a WhatsApp Cloud API app
 - `ffmpeg` on the server (only if voice is enabled)
@@ -184,6 +184,10 @@ If you discover a vulnerability, please read [SECURITY.md](SECURITY.md) and repo
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports, docs improvements, and new DocType examples are especially welcome.
+
+All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+Version history: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

@@ -1,0 +1,58 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install ruff
+        run: pip install ruff
+      - name: Lint
+        run: ruff check whatsapp_gateway --output-format=github
+      - name: Format check
+        run: ruff format --check whatsapp_gateway
+        continue-on-error: true
+
+  unit:
+    name: Unit tests (import-only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dev deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+      # Frappe-dependent tests need a full bench, which is heavy for a PR check.
+      # This job validates syntax and import-ability of every module without a bench.
+      - name: Syntax & import check
+        run: |
+          python -m compileall -q whatsapp_gateway
+          python - <<'PY'
+          import ast, pathlib, sys
+          errs = 0
+          for p in pathlib.Path("whatsapp_gateway").rglob("*.py"):
+              try:
+                  ast.parse(p.read_text(encoding="utf-8"))
+              except SyntaxError as e:
+                  print(f"::error file={p}::{e}")
+                  errs += 1
+          sys.exit(errs)
+          PY
+
+  # Full Frappe bench tests run in a separate workflow when ready.
+  # See: https://github.com/frappe/frappe/blob/develop/.github/workflows/ci-tests.yml

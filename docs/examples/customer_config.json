@@ -1,0 +1,75 @@
+{
+  "doctype": "WhatsApp DocType Config",
+  "doctype_name": "Customer",
+  "enabled": 1,
+  "label_ar": "عميل جديد",
+  "label_en": "New Customer",
+  "greeting_message_ar": "أهلاً 🤝 عشان نفتح حسابك، محتاج منك شوية بيانات بسيطة.",
+  "greeting_message_en": "Welcome 🤝 Let's open your account. Just a few quick details.",
+  "completion_message_ar": "✅ تم فتح حساب: {record_id}\nأي خدمة احنا موجودين.",
+  "completion_message_en": "✅ Account opened: {record_id}\nWe're here whenever you need us.",
+  "fields_config": [
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "customer_name",
+      "fieldtype_display": "Data",
+      "label_ar": "اسم العميل؟",
+      "label_en": "Customer name?",
+      "display_order": 1,
+      "is_required": 1
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "customer_type",
+      "fieldtype_display": "Select",
+      "label_ar": "نوع العميل؟",
+      "label_en": "Customer type?",
+      "display_order": 2,
+      "is_required": 1,
+      "default_value": "Individual"
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "customer_group",
+      "fieldtype_display": "Link",
+      "label_ar": "مجموعة العميل؟",
+      "label_en": "Customer group?",
+      "display_order": 3,
+      "is_required": 1,
+      "default_value": "Individual"
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "territory",
+      "fieldtype_display": "Link",
+      "label_ar": "المنطقة؟",
+      "label_en": "Territory?",
+      "display_order": 4,
+      "is_required": 1
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "mobile_no",
+      "fieldtype_display": "Data",
+      "label_ar": "رقم الموبايل؟",
+      "label_en": "Mobile number?",
+      "display_order": 5,
+      "is_required": 1,
+      "default_value": "{phone}",
+      "hint_ar": "هنستخدم رقم الواتساب بتاعك تلقائياً — رد بـ (تعديل) لو عايز تغيّره.",
+      "hint_en": "We'll use your WhatsApp number automatically — reply (edit) to change it."
+    },
+    {
+      "doctype": "WhatsApp Field Config",
+      "fieldname": "email_id",
+      "fieldtype_display": "Data",
+      "label_ar": "الإيميل؟ (اختياري)",
+      "label_en": "Email? (optional)",
+      "display_order": 6,
+      "is_required": 0,
+      "validation_regex": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "validation_message_ar": "صيغة الإيميل مش سليمة.",
+      "validation_message_en": "Email format doesn't look right."
+    }
+  ]
+}
