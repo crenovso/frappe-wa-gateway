@@ -8,7 +8,7 @@ with open("README.md", encoding="utf-8") as f:
 
 setup(
     name="whatsapp_gateway",
-    version="1.3.1",
+    version="1.3.2",
     description="Create Frappe/ERPNext records by sending WhatsApp messages (text + voice). AGPL-3.0.",
     long_description=long_description,
     long_description_content_type="text/markdown",

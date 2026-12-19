@@ -5,6 +5,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and thi
 
 ## [Unreleased]
 
+## [1.3.2] — 2026-12-19
+
+### Fixed
+- Resolved all ruff lint errors across the codebase
+- Replaced `try/except/pass` blocks with `contextlib.suppress()` for clearer intent
+- Removed unused imports and dead variables
+- Flattened nested conditionals in `field_handler`
+
+### Changed
+- Added `[tool.ruff]` configuration to `pyproject.toml` (ignores Arabic char warnings, Frappe-standard module naming)
+- Applied consistent code formatting via `ruff format`
+
 ## [1.3.1] — 2025-11-06
 
 ### Added
@@ -53,7 +65,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and thi
   - `WhatsApp Contact`
 - Special commands: `cancel`, `back`, `start`, `help`, `edit <field>` (AR + EN)
 
-[Unreleased]: https://github.com/crenovso/frappe-wa-gateway/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/crenovso/frappe-wa-gateway/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/crenovso/frappe-wa-gateway/releases/tag/v1.3.2
 [1.3.1]: https://github.com/crenovso/frappe-wa-gateway/releases/tag/v1.3.1
 [1.1.0]: https://github.com/crenovso/frappe-wa-gateway/releases/tag/v1.1.0
 [1.0.0]: https://github.com/crenovso/frappe-wa-gateway/releases/tag/v1.0.0
