@@ -25,6 +25,7 @@ class WhatsAppDocTypeConfig(Document):
     def auto_generate_fields(self):
         """Auto-generate field configs from the target DocType meta."""
         from whatsapp_gateway.services.auto_config import generate_field_configs
+
         if not self.doctype_name:
             frappe.throw("Please select a DocType first")
         configs = generate_field_configs(self.doctype_name)

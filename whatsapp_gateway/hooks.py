@@ -9,17 +9,11 @@ app_color = "#25D366"
 
 # Scheduled Tasks
 scheduler_events = {
-    "hourly": [
-        "whatsapp_gateway.services.conversation_manager.expire_stale_conversations"
-    ],
-    "daily": [
-        "whatsapp_gateway.services.conversation_manager.cleanup_old_conversations"
-    ],
+    "hourly": ["whatsapp_gateway.services.conversation_manager.expire_stale_conversations"],
+    "daily": ["whatsapp_gateway.services.conversation_manager.cleanup_old_conversations"],
 }
 
 # Document Events
 doc_events = {
-    "WhatsApp Conversation": {
-        "on_update": "whatsapp_gateway.services.conversation_manager.on_conversation_update"
-    }
+    "WhatsApp Conversation": {"on_update": "whatsapp_gateway.services.conversation_manager.on_conversation_update"}
 }

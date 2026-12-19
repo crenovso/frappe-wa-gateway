@@ -5,12 +5,21 @@ Extracts entities from free-text WhatsApp messages for auto-filling CRM fields.
 
 import re
 
-
 # ── Field name mappings (WhatsApp context → common DocType fields) ────
 
 PHONE_FIELDS = {"mobile_no", "phone", "contact_no", "mobile", "cell"}
-NAME_FIELDS = {"lead_name", "customer_name", "patient_name", "first_name", "full_name", "employee_name", "lead_owner_name"}
-LAST_NAME_FIELDS = {"last_name",}
+NAME_FIELDS = {
+    "lead_name",
+    "customer_name",
+    "patient_name",
+    "first_name",
+    "full_name",
+    "employee_name",
+    "lead_owner_name",
+}
+LAST_NAME_FIELDS = {
+    "last_name",
+}
 EMAIL_FIELDS = {"email_id", "email_address", "email"}
 COMPANY_FIELDS = {"company_name", "organization"}
 NOTES_FIELDS = {"notes", "description", "remarks", "message", "subject", "content"}
@@ -65,17 +74,18 @@ def match_auto_fill(auto_fill, config_fields):
     matched = {}
     for field in config_fields:
         fn = field.fieldname
-        if fn in auto_fill and auto_fill[fn]:
+        if auto_fill.get(fn):
             matched[fn] = auto_fill[fn]
     return matched
 
 
 # ── Entity extractors ────────────────────────────────────────────────
 
+
 def extract_email(text):
     if not text:
         return None
-    match = re.search(r'[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}', text)
+    match = re.search(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}", text)
     return match.group(0) if match else None
 
 
@@ -83,9 +93,9 @@ def extract_company(text):
     if not text:
         return None
     patterns = [
-        r'(?:من\s+)?شركة\s+(.+?)(?:\s*[,،.\n]|\s+(?:و|عايز|عاوز|محتاج|بخصوص|انا|أنا)|\s*$)',
-        r'(?:from|at|in|with)\s+(?:company\s+)?([A-Za-z][A-Za-z\s&.\-]+?)(?:\s*[,.\n]|\s+(?:and|want|need|looking|interested|I)|\s*$)',
-        r'company[\s:]+([A-Za-z][A-Za-z\s&.\-]+?)(?:\s*[,.\n]|\s*$)',
+        r"(?:من\s+)?شركة\s+(.+?)(?:\s*[,،.\n]|\s+(?:و|عايز|عاوز|محتاج|بخصوص|انا|أنا)|\s*$)",
+        r"(?:from|at|in|with)\s+(?:company\s+)?([A-Za-z][A-Za-z\s&.\-]+?)(?:\s*[,.\n]|\s+(?:and|want|need|looking|interested|I)|\s*$)",
+        r"company[\s:]+([A-Za-z][A-Za-z\s&.\-]+?)(?:\s*[,.\n]|\s*$)",
     ]
     for pattern in patterns:
         match = re.search(pattern, text, re.IGNORECASE)

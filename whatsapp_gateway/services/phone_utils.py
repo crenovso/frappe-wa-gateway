@@ -34,11 +34,19 @@ def check_access(phone):
     if access_mode == "crm_only":
         crm_result = detect_company_from_crm(phone)
         if crm_result is not None:
-            return {"allowed": True, "company": crm_result or default_company, "source": "crm"}
+            return {
+                "allowed": True,
+                "company": crm_result or default_company,
+                "source": "crm",
+            }
         if frappe.db.exists("WhatsApp Contact", phone):
             wa = frappe.get_doc("WhatsApp Contact", phone)
             if not wa.is_blocked:
-                return {"allowed": True, "company": wa.company or default_company, "source": "wa_contact"}
+                return {
+                    "allowed": True,
+                    "company": wa.company or default_company,
+                    "source": "wa_contact",
+                }
         return {"allowed": False, "company": None, "source": "not_in_crm"}
 
     if access_mode == "whitelist":
@@ -62,8 +70,10 @@ def detect_company_from_crm(phone):
     try:
         for field in ("mobile_no", "phone"):
             lead = frappe.db.get_value(
-                "Lead", {field: ["like", like_pattern]},
-                ["name", "company"], as_dict=True,
+                "Lead",
+                {field: ["like", like_pattern]},
+                ["name", "company"],
+                as_dict=True,
             )
             if lead:
                 return lead.company or ""
@@ -73,12 +83,18 @@ def detect_company_from_crm(phone):
     try:
         for field in ("mobile_no", "phone"):
             contact_name = frappe.db.get_value(
-                "Contact", {field: ["like", like_pattern]}, "name",
+                "Contact",
+                {field: ["like", like_pattern]},
+                "name",
             )
             if contact_name:
                 link = frappe.db.get_value(
                     "Dynamic Link",
-                    {"parent": contact_name, "parenttype": "Contact", "link_doctype": "Customer"},
+                    {
+                        "parent": contact_name,
+                        "parenttype": "Contact",
+                        "link_doctype": "Customer",
+                    },
                     "link_name",
                 )
                 if link:
@@ -128,15 +144,17 @@ def get_or_create_contact(phone, wa_name=None, company=None):
         frappe.db.commit()
         return contact
     else:
-        contact = frappe.get_doc({
-            "doctype": "WhatsApp Contact",
-            "phone_number": phone,
-            "wa_name": wa_name or "",
-            "company": company or "",
-            "last_active": now_datetime(),
-            "total_conversations": 0,
-            "total_records_created": 0,
-        })
+        contact = frappe.get_doc(
+            {
+                "doctype": "WhatsApp Contact",
+                "phone_number": phone,
+                "wa_name": wa_name or "",
+                "company": company or "",
+                "last_active": now_datetime(),
+                "total_conversations": 0,
+                "total_records_created": 0,
+            }
+        )
         contact.flags.ignore_permissions = True
         contact.insert()
         frappe.db.commit()
@@ -148,7 +166,9 @@ def increment_contact_stat(phone, field):
     phone = normalize_phone(phone)
     if frappe.db.exists("WhatsApp Contact", phone):
         frappe.db.set_value(
-            "WhatsApp Contact", phone, field,
+            "WhatsApp Contact",
+            phone,
+            field,
             (frappe.db.get_value("WhatsApp Contact", phone, field) or 0) + 1,
             update_modified=False,
         )

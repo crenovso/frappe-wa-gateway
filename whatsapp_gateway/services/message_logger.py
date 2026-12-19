@@ -24,7 +24,14 @@ def log_inbound(phone, message_type, content, wa_message_id=None, conversation_n
     )
 
 
-def log_outbound(phone, message_type, content_text, payload=None, conversation_name=None, wa_message_id=None):
+def log_outbound(
+    phone,
+    message_type,
+    content_text,
+    payload=None,
+    conversation_name=None,
+    wa_message_id=None,
+):
     """Log an outgoing message."""
     _create_log(
         direction="outbound",
@@ -40,31 +47,37 @@ def log_outbound(phone, message_type, content_text, payload=None, conversation_n
 
 def update_status(wa_message_id, status):
     """Update message status (delivered, read, failed)."""
-    name = frappe.db.get_value(
-        "WhatsApp Message Log",
-        {"wa_message_id": wa_message_id},
-        "name"
-    )
+    name = frappe.db.get_value("WhatsApp Message Log", {"wa_message_id": wa_message_id}, "name")
     if name:
         frappe.db.set_value("WhatsApp Message Log", name, "status", status, update_modified=False)
 
 
-def _create_log(direction, phone, message_type, content_text, content_json=None,
-                wa_message_id=None, conversation=None, status="sent"):
+def _create_log(
+    direction,
+    phone,
+    message_type,
+    content_text,
+    content_json=None,
+    wa_message_id=None,
+    conversation=None,
+    status="sent",
+):
     """Create a message log entry."""
     try:
-        log = frappe.get_doc({
-            "doctype": "WhatsApp Message Log",
-            "direction": direction,
-            "phone_number": phone,
-            "message_type": message_type,
-            "content_text": (content_text or "")[:65535],
-            "content_json": json.dumps(content_json, ensure_ascii=False, default=str) if content_json else None,
-            "wa_message_id": wa_message_id,
-            "conversation": conversation,
-            "status": status,
-            "timestamp": now_datetime(),
-        })
+        log = frappe.get_doc(
+            {
+                "doctype": "WhatsApp Message Log",
+                "direction": direction,
+                "phone_number": phone,
+                "message_type": message_type,
+                "content_text": (content_text or "")[:65535],
+                "content_json": json.dumps(content_json, ensure_ascii=False, default=str) if content_json else None,
+                "wa_message_id": wa_message_id,
+                "conversation": conversation,
+                "status": status,
+                "timestamp": now_datetime(),
+            }
+        )
         log.flags.ignore_permissions = True
         log.insert()
         frappe.db.commit()

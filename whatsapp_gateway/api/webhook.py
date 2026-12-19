@@ -17,8 +17,8 @@ import frappe
 
 from whatsapp_gateway.services import message_logger
 
-
 # ── Direct mode (Meta → us) ──────────────────────────────────────────
+
 
 @frappe.whitelist(allow_guest=True, methods=["GET", "POST"])
 def webhook():
@@ -77,6 +77,7 @@ def _handle_incoming():
 
 
 # ── Routed mode (Router → us) ────────────────────────────────────────
+
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 def routed_webhook():
@@ -151,6 +152,7 @@ def routed_webhook():
 
 # ── Shared helpers ───────────────────────────────────────────────────
 
+
 def _process_message(message, contacts=None):
     try:
         phone = message.get("from", "")
@@ -185,14 +187,22 @@ def _process_message(message, contacts=None):
         )
 
     except Exception as e:
-        frappe.log_error(title="WhatsApp Message Error", message=f"{json.dumps(message, default=str)}\n{e}")
+        frappe.log_error(
+            title="WhatsApp Message Error",
+            message=f"{json.dumps(message, default=str)}\n{e}",
+        )
 
 
 def _handle_status_update(status):
     try:
         wa_msg_id = status.get("id", "")
         new_status = status.get("status", "")
-        status_map = {"sent": "sent", "delivered": "delivered", "read": "read", "failed": "failed"}
+        status_map = {
+            "sent": "sent",
+            "delivered": "delivered",
+            "read": "read",
+            "failed": "failed",
+        }
         mapped = status_map.get(new_status)
         if mapped and wa_msg_id:
             message_logger.update_status(wa_msg_id, mapped)

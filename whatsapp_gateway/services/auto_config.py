@@ -8,71 +8,102 @@ import frappe
 
 # ── Field types we SKIP (layout, system, hidden, internal) ────────────
 SKIP_FIELDTYPES = {
-    "Section Break", "Column Break", "Tab Break", "HTML", "HTML Editor",
-    "Heading", "Button", "Fold", "Table", "Table MultiSelect",
-    "Geolocation", "Barcode", "Signature", "Color", "Read Only",
-    "Image", "Code",
+    "Section Break",
+    "Column Break",
+    "Tab Break",
+    "HTML",
+    "HTML Editor",
+    "Heading",
+    "Button",
+    "Fold",
+    "Table",
+    "Table MultiSelect",
+    "Geolocation",
+    "Barcode",
+    "Signature",
+    "Color",
+    "Read Only",
+    "Image",
+    "Code",
 }
 
 # Fields that are auto-managed by Frappe — never ask
 SKIP_FIELDNAMES = {
-    "name", "owner", "creation", "modified", "modified_by", "docstatus",
-    "idx", "parent", "parentfield", "parenttype", "amended_from",
-    "naming_series", "company", "letter_head", "select_print_heading",
-    "language", "status",
-    "cost_center", "currency", "conversion_rate", "price_list",
-    "selling_price_list", "buying_price_list", "set_warehouse",
+    "name",
+    "owner",
+    "creation",
+    "modified",
+    "modified_by",
+    "docstatus",
+    "idx",
+    "parent",
+    "parentfield",
+    "parenttype",
+    "amended_from",
+    "naming_series",
+    "company",
+    "letter_head",
+    "select_print_heading",
+    "language",
+    "status",
+    "cost_center",
+    "currency",
+    "conversion_rate",
+    "price_list",
+    "selling_price_list",
+    "buying_price_list",
+    "set_warehouse",
 }
 
 # ── Smart Arabic question templates by fieldtype ──────────────────────
 # {label} gets replaced with the field's translated label
 QUESTION_TEMPLATES_AR = {
-    "Data":         "إيه {label}؟",
-    "Small Text":   "اكتب {label}",
-    "Text":         "اكتب {label}",
-    "Long Text":    "اكتب {label} (تقدر تبعت رسالة صوتية 🎙️)",
-    "Text Editor":  "اكتب {label}",
-    "Int":          "أدخل {label} (رقم)",
-    "Float":        "أدخل {label} (رقم)",
-    "Currency":     "أدخل المبلغ: {label}",
-    "Percent":      "أدخل النسبة: {label} (من 0 لـ 100)",
-    "Check":        "هل {label}؟",
-    "Select":       "اختار {label}",
-    "Link":         "اختار {label}",
-    "Date":         "أدخل تاريخ {label}",
-    "Datetime":     "أدخل تاريخ ووقت {label}",
-    "Time":         "أدخل وقت {label}",
-    "Phone":        "أدخل رقم التليفون: {label}",
-    "Attach":       "ابعت ملف {label} 📎",
+    "Data": "إيه {label}؟",
+    "Small Text": "اكتب {label}",
+    "Text": "اكتب {label}",
+    "Long Text": "اكتب {label} (تقدر تبعت رسالة صوتية 🎙️)",
+    "Text Editor": "اكتب {label}",
+    "Int": "أدخل {label} (رقم)",
+    "Float": "أدخل {label} (رقم)",
+    "Currency": "أدخل المبلغ: {label}",
+    "Percent": "أدخل النسبة: {label} (من 0 لـ 100)",
+    "Check": "هل {label}؟",
+    "Select": "اختار {label}",
+    "Link": "اختار {label}",
+    "Date": "أدخل تاريخ {label}",
+    "Datetime": "أدخل تاريخ ووقت {label}",
+    "Time": "أدخل وقت {label}",
+    "Phone": "أدخل رقم التليفون: {label}",
+    "Attach": "ابعت ملف {label} 📎",
     "Attach Image": "ابعت صورة {label} 📷",
-    "Rating":       "أدخل تقييم {label} (من 1 لـ 5)",
-    "Duration":     "أدخل المدة: {label}",
-    "Password":     "أدخل {label}",
+    "Rating": "أدخل تقييم {label} (من 1 لـ 5)",
+    "Duration": "أدخل المدة: {label}",
+    "Password": "أدخل {label}",
     "Dynamic Link": "اكتب {label}",
 }
 
 QUESTION_TEMPLATES_EN = {
-    "Data":         "What is the {label}?",
-    "Small Text":   "Enter the {label}",
-    "Text":         "Enter the {label}",
-    "Long Text":    "Enter the {label} (you can send a voice message 🎙️)",
-    "Text Editor":  "Enter the {label}",
-    "Int":          "Enter {label} (number)",
-    "Float":        "Enter {label} (number)",
-    "Currency":     "Enter the amount for {label}",
-    "Percent":      "Enter percentage for {label} (0-100)",
-    "Check":        "Is {label}?",
-    "Select":       "Choose {label}",
-    "Link":         "Choose {label}",
-    "Date":         "Enter date for {label}",
-    "Datetime":     "Enter date and time for {label}",
-    "Time":         "Enter time for {label}",
-    "Phone":        "Enter phone number: {label}",
-    "Attach":       "Send a file for {label} 📎",
+    "Data": "What is the {label}?",
+    "Small Text": "Enter the {label}",
+    "Text": "Enter the {label}",
+    "Long Text": "Enter the {label} (you can send a voice message 🎙️)",
+    "Text Editor": "Enter the {label}",
+    "Int": "Enter {label} (number)",
+    "Float": "Enter {label} (number)",
+    "Currency": "Enter the amount for {label}",
+    "Percent": "Enter percentage for {label} (0-100)",
+    "Check": "Is {label}?",
+    "Select": "Choose {label}",
+    "Link": "Choose {label}",
+    "Date": "Enter date for {label}",
+    "Datetime": "Enter date and time for {label}",
+    "Time": "Enter time for {label}",
+    "Phone": "Enter phone number: {label}",
+    "Attach": "Send a file for {label} 📎",
     "Attach Image": "Send an image for {label} 📷",
-    "Rating":       "Rate {label} (1-5)",
-    "Duration":     "Enter duration for {label}",
-    "Password":     "Enter {label}",
+    "Rating": "Rate {label} (1-5)",
+    "Duration": "Enter duration for {label}",
+    "Password": "Enter {label}",
     "Dynamic Link": "Enter {label}",
 }
 
@@ -179,11 +210,11 @@ def generate_field_configs(doctype_name):
     """
     meta = frappe.get_meta(doctype_name)
     configs = []
-    order = 0
 
     # Collect all data fields, prioritizing required ones first
     data_fields = [
-        f for f in meta.fields
+        f
+        for f in meta.fields
         if f.fieldtype not in SKIP_FIELDTYPES
         and f.fieldname not in SKIP_FIELDNAMES
         and not f.hidden
@@ -197,8 +228,7 @@ def generate_field_configs(doctype_name):
 
     all_fields = required_fields + optional_fields
 
-    for field in all_fields:
-        order += 1
+    for order, field in enumerate(all_fields, start=1):
         label_ar = _get_arabic_label(field)
         label_en = _get_english_label(field)
         question_ar = _generate_question(field, label_ar, "ar")
@@ -234,9 +264,19 @@ def _is_useful_field(field):
         return True
     # Fields with common important names
     important_names = {
-        "email", "email_address", "mobile_no", "phone", "contact_no",
-        "description", "remarks", "notes", "address", "city",
-        "priority", "source", "gender",
+        "email",
+        "email_address",
+        "mobile_no",
+        "phone",
+        "contact_no",
+        "description",
+        "remarks",
+        "notes",
+        "address",
+        "city",
+        "priority",
+        "source",
+        "gender",
     }
     return field.fieldname in important_names
 
@@ -244,8 +284,14 @@ def _is_useful_field(field):
 def _is_important_field(field):
     """Higher bar — only truly important optional fields stay unskipped."""
     names = {
-        "email", "email_address", "mobile_no", "phone", "description",
-        "priority", "gender", "source",
+        "email",
+        "email_address",
+        "mobile_no",
+        "phone",
+        "description",
+        "priority",
+        "gender",
+        "source",
     }
     return field.fieldname in names or field.fieldtype in {"Link", "Select"}
 

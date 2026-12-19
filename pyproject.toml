@@ -49,3 +49,34 @@ Changelog = "https://github.com/crenovso/frappe-wa-gateway/blob/main/CHANGELOG.m
 
 [tool.flit.module]
 name = "whatsapp_gateway"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["node_modules", ".venv", "docs"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "W",
+    "SIM",
+    "RUF",
+]
+ignore = [
+    "N999",
+    "BLE001",
+    "E501",
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*.py" = ["F841", "RUF059"]
+"**/__init__.py" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

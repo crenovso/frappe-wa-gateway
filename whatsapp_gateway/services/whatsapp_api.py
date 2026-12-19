@@ -34,6 +34,7 @@ def _is_routed():
 
 # ── Direct-mode plumbing ─────────────────────────────────────────────
 
+
 def _direct_headers():
     settings = _get_settings()
     return {
@@ -49,7 +50,7 @@ def _send_direct(payload):
     if response.status_code != 200:
         frappe.log_error(
             title="WhatsApp API Error",
-            message=f"Status: {response.status_code}\nBody: {response.text}"
+            message=f"Status: {response.status_code}\nBody: {response.text}",
         )
     response.raise_for_status()
     data = response.json()
@@ -61,6 +62,7 @@ def _send_direct(payload):
 
 
 # ── Routed-mode plumbing ─────────────────────────────────────────────
+
 
 def _router_cfg():
     settings = _get_settings()
@@ -86,7 +88,7 @@ def _send_via_router(msg_type, phone, content):
     if response.status_code != 200:
         frappe.log_error(
             title="WhatsApp Router Send Error",
-            message=f"Status: {response.status_code}\nBody: {response.text}"
+            message=f"Status: {response.status_code}\nBody: {response.text}",
         )
     response.raise_for_status()
     data = response.json()
@@ -94,6 +96,7 @@ def _send_via_router(msg_type, phone, content):
 
 
 # ── Public API: send_text_message ────────────────────────────────────
+
 
 def send_text_message(phone, text, conversation_name=None):
     """Send a simple text message."""
@@ -109,8 +112,11 @@ def send_text_message(phone, text, conversation_name=None):
         }
         data, wa_msg_id = _send_direct(payload)
     message_logger.log_outbound(
-        phone=phone, message_type="text", content_text=text,
-        conversation_name=conversation_name, wa_message_id=wa_msg_id,
+        phone=phone,
+        message_type="text",
+        content_text=text,
+        conversation_name=conversation_name,
+        wa_message_id=wa_msg_id,
     )
     return data
 
@@ -126,7 +132,10 @@ def send_interactive_buttons(phone, body_text, buttons, conversation_name=None):
         data, wa_msg_id = _send_via_router("interactive_buttons", phone, content)
     else:
         action_buttons = [
-            {"type": "reply", "reply": {"id": str(b["id"])[:256], "title": str(b["title"])[:20]}}
+            {
+                "type": "reply",
+                "reply": {"id": str(b["id"])[:256], "title": str(b["title"])[:20]},
+            }
             for b in trimmed
         ]
         payload = {
@@ -143,9 +152,11 @@ def send_interactive_buttons(phone, body_text, buttons, conversation_name=None):
         data, wa_msg_id = _send_direct(payload)
     btn_labels = ", ".join(str(b["title"]) for b in trimmed)
     message_logger.log_outbound(
-        phone=phone, message_type="interactive_button",
+        phone=phone,
+        message_type="interactive_button",
         content_text=f"{body_text}\n[Buttons: {btn_labels}]",
-        conversation_name=conversation_name, wa_message_id=wa_msg_id,
+        conversation_name=conversation_name,
+        wa_message_id=wa_msg_id,
     )
     return data
 
@@ -156,7 +167,10 @@ def send_reply_buttons(phone, context_message_id, body_text, buttons, conversati
         # Routed mode does not support quoted replies yet — fall back to plain buttons
         return send_interactive_buttons(phone, body_text, buttons, conversation_name)
     action_buttons = [
-        {"type": "reply", "reply": {"id": str(b["id"])[:256], "title": str(b["title"])[:20]}}
+        {
+            "type": "reply",
+            "reply": {"id": str(b["id"])[:256], "title": str(b["title"])[:20]},
+        }
         for b in buttons[:3]
     ]
     payload = {
@@ -174,9 +188,11 @@ def send_reply_buttons(phone, context_message_id, body_text, buttons, conversati
     data, wa_msg_id = _send_direct(payload)
     btn_labels = ", ".join(str(b["title"]) for b in buttons[:3])
     message_logger.log_outbound(
-        phone=phone, message_type="interactive_button",
+        phone=phone,
+        message_type="interactive_button",
         content_text=f"[Reply] {body_text}\n[Buttons: {btn_labels}]",
-        conversation_name=conversation_name, wa_message_id=wa_msg_id,
+        conversation_name=conversation_name,
+        wa_message_id=wa_msg_id,
     )
     return data
 
@@ -188,16 +204,20 @@ def send_interactive_list(phone, body_text, button_text, sections, conversation_
     for section in sections:
         rows = []
         for row in section.get("rows", [])[:10]:
-            rows.append({
-                "id": str(row["id"])[:200],
-                "title": str(row["title"])[:24],
-                "description": str(row.get("description", ""))[:72],
-            })
+            rows.append(
+                {
+                    "id": str(row["id"])[:200],
+                    "title": str(row["title"])[:24],
+                    "description": str(row.get("description", ""))[:72],
+                }
+            )
             all_row_titles.append(row["title"])
-        formatted_sections.append({
-            "title": str(section.get("title", ""))[:24],
-            "rows": rows,
-        })
+        formatted_sections.append(
+            {
+                "title": str(section.get("title", ""))[:24],
+                "rows": rows,
+            }
+        )
 
     if _is_routed():
         content = {
@@ -225,9 +245,11 @@ def send_interactive_list(phone, body_text, button_text, sections, conversation_
 
     list_labels = ", ".join(all_row_titles[:5])
     message_logger.log_outbound(
-        phone=phone, message_type="interactive_list",
+        phone=phone,
+        message_type="interactive_list",
         content_text=f"{body_text}\n[List: {list_labels}...]",
-        conversation_name=conversation_name, wa_message_id=wa_msg_id,
+        conversation_name=conversation_name,
+        wa_message_id=wa_msg_id,
     )
     return data
 
@@ -253,6 +275,7 @@ def _download_media_direct(media_id):
 
 def _download_media_via_router(media_id):
     import base64
+
     base, key, secret = _router_cfg()
     body = json.dumps({"media_id": media_id}).encode("utf-8")
     sig = hmac.new(secret.encode("utf-8"), body, hashlib.sha256).hexdigest()
@@ -273,9 +296,14 @@ def _download_media_via_router(media_id):
 
 def _save_media(media_id, content_bytes, mime_type):
     ext_map = {
-        "audio/ogg": ".ogg", "audio/mpeg": ".mp3", "audio/mp4": ".m4a",
-        "image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp",
-        "application/pdf": ".pdf", "video/mp4": ".mp4",
+        "audio/ogg": ".ogg",
+        "audio/mpeg": ".mp3",
+        "audio/mp4": ".m4a",
+        "image/jpeg": ".jpg",
+        "image/png": ".png",
+        "image/webp": ".webp",
+        "application/pdf": ".pdf",
+        "video/mp4": ".mp4",
     }
     ext = ext_map.get(mime_type, ".bin")
     temp_dir = os.path.join(tempfile.gettempdir(), "whatsapp_gateway")

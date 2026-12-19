@@ -2,11 +2,9 @@
 API utilities for the Frappe frontend.
 """
 
-import json
-
 import frappe
 
-from whatsapp_gateway.services import auto_config, doctype_service
+from whatsapp_gateway.services import auto_config
 
 
 @frappe.whitelist()
@@ -31,14 +29,17 @@ def get_conversation_stats():
     messages = frappe.db.count("WhatsApp Message Log")
 
     # Top DocTypes
-    top_doctypes = frappe.db.sql("""
+    top_doctypes = frappe.db.sql(
+        """
         SELECT target_doctype, COUNT(*) as count
         FROM `tabWhatsApp Conversation`
         WHERE target_doctype IS NOT NULL AND target_doctype != ''
         GROUP BY target_doctype
         ORDER BY count DESC
         LIMIT 5
-    """, as_dict=True)
+    """,
+        as_dict=True,
+    )
 
     return {
         "total": total,
@@ -59,7 +60,14 @@ def get_chat_messages(conversation_name):
     messages = frappe.get_all(
         "WhatsApp Message Log",
         filters={"conversation": conversation_name},
-        fields=["direction", "content_text", "message_type", "timestamp", "status", "wa_message_id"],
+        fields=[
+            "direction",
+            "content_text",
+            "message_type",
+            "timestamp",
+            "status",
+            "wa_message_id",
+        ],
         order_by="timestamp asc",
         limit=500,
     )
@@ -73,6 +81,7 @@ def test_connection():
     settings = frappe.get_single("WhatsApp Gateway Settings")
 
     import requests
+
     headers = {
         "Authorization": f"Bearer {settings.get_password('access_token')}",
         "Content-Type": "application/json",
@@ -83,7 +92,11 @@ def test_connection():
         resp = requests.get(url, headers=headers, timeout=10)
         if resp.status_code == 200:
             data = resp.json()
-            return {"success": True, "phone": data.get("display_phone_number", ""), "name": data.get("verified_name", "")}
+            return {
+                "success": True,
+                "phone": data.get("display_phone_number", ""),
+                "name": data.get("verified_name", ""),
+            }
         else:
             return {"success": False, "error": resp.text}
     except Exception as e:

@@ -3,12 +3,12 @@ Attachment handler.
 Downloads WhatsApp media (images, files) and saves them to Frappe's file system.
 """
 
+import contextlib
 import os
 
 import frappe
 
 from whatsapp_gateway.services import whatsapp_api
-
 
 MIME_EXTENSIONS = {
     "image/jpeg": ".jpg",
@@ -24,7 +24,12 @@ MIME_EXTENSIONS = {
 }
 
 
-def save_media_to_frappe(media_id, filename_prefix="wa_upload", attached_to_doctype=None, attached_to_name=None):
+def save_media_to_frappe(
+    media_id,
+    filename_prefix="wa_upload",
+    attached_to_doctype=None,
+    attached_to_name=None,
+):
     """
     Download media from WhatsApp and save it as a Frappe File.
     Returns the file URL (e.g. /files/wa_upload_abc123.jpg)
@@ -42,14 +47,16 @@ def save_media_to_frappe(media_id, filename_prefix="wa_upload", attached_to_doct
         with open(local_path, "rb") as f:
             content = f.read()
 
-        file_doc = frappe.get_doc({
-            "doctype": "File",
-            "file_name": fname,
-            "content": content,
-            "is_private": 0,
-            "attached_to_doctype": attached_to_doctype,
-            "attached_to_name": attached_to_name,
-        })
+        file_doc = frappe.get_doc(
+            {
+                "doctype": "File",
+                "file_name": fname,
+                "content": content,
+                "is_private": 0,
+                "attached_to_doctype": attached_to_doctype,
+                "attached_to_name": attached_to_name,
+            }
+        )
         file_doc.flags.ignore_permissions = True
         file_doc.save()
         frappe.db.commit()
@@ -63,7 +70,5 @@ def save_media_to_frappe(media_id, filename_prefix="wa_upload", attached_to_doct
     finally:
         # Cleanup temp file
         if local_path and os.path.exists(local_path):
-            try:
+            with contextlib.suppress(OSError):
                 os.remove(local_path)
-            except OSError:
-                pass

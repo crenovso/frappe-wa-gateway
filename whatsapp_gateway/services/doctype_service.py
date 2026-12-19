@@ -3,7 +3,6 @@ DocType service.
 Reads DocType metadata, fetches configs, creates records, expands defaults.
 """
 
-import json
 from datetime import datetime
 
 import frappe

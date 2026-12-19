@@ -1,13 +1,16 @@
-from setuptools import setup, find_packages
+from setuptools import find_packages, setup
 
 with open("requirements.txt") as f:
     install_requires = f.read().strip().split("\n")
+
+with open("README.md", encoding="utf-8") as f:
+    long_description = f.read()
 
 setup(
     name="whatsapp_gateway",
     version="1.3.1",
     description="Create Frappe/ERPNext records by sending WhatsApp messages (text + voice). AGPL-3.0.",
-    long_description=open("README.md", encoding="utf-8").read(),
+    long_description=long_description,
     long_description_content_type="text/markdown",
     author="Crenov Solution",
     author_email="support@crenovso.com",

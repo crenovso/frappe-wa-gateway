@@ -9,8 +9,8 @@ Usage:
 """
 
 import frappe
-from whatsapp_gateway.services.auto_config import generate_field_configs
 
+from whatsapp_gateway.services.auto_config import generate_field_configs
 
 # ── DocType registry ─────────────────────────────────────────────────
 # Each group tries doctypes in order; only the first existing one is used.
@@ -150,6 +150,7 @@ _SOURCE_DOCTYPES = {
 
 # ── Public API ───────────────────────────────────────────────────────
 
+
 @frappe.whitelist()
 def auto_setup_all(company=None):
     """Setup configs for ALL available CRM/ERP doctypes on this site."""
@@ -187,6 +188,7 @@ def auto_setup_issue(company=None):
 
 # ── Core logic ───────────────────────────────────────────────────────
 
+
 def _get_group(key):
     for g in _REGISTRY:
         if g["key"] == key:
@@ -206,7 +208,11 @@ def _setup_group(group, company=None):
             "name",
         )
         if existing:
-            return {"doctype": doctype_name, "config": existing, "status": "already_exists"}
+            return {
+                "doctype": doctype_name,
+                "config": existing,
+                "status": "already_exists",
+            }
 
         source_value = group.get("source_value")
         if source_value and doctype_name in _SOURCE_DOCTYPES:
@@ -220,18 +226,20 @@ def _setup_group(group, company=None):
                     cfg["default_value"] = source_value
                     cfg["skip_field"] = 1
 
-        doc = frappe.get_doc({
-            "doctype": "WhatsApp DocType Config",
-            "doctype_name": doctype_name,
-            "enabled": 1,
-            "company": company or "",
-            "label_ar": group["label_ar"],
-            "label_en": group["label_en"],
-            "greeting_message_ar": group.get("greeting_ar", ""),
-            "greeting_message_en": group.get("greeting_en", ""),
-            "completion_message_ar": group.get("completion_ar", ""),
-            "completion_message_en": group.get("completion_en", ""),
-        })
+        doc = frappe.get_doc(
+            {
+                "doctype": "WhatsApp DocType Config",
+                "doctype_name": doctype_name,
+                "enabled": 1,
+                "company": company or "",
+                "label_ar": group["label_ar"],
+                "label_en": group["label_en"],
+                "greeting_message_ar": group.get("greeting_ar", ""),
+                "greeting_message_en": group.get("greeting_en", ""),
+                "completion_message_ar": group.get("completion_ar", ""),
+                "completion_message_en": group.get("completion_en", ""),
+            }
+        )
 
         for cfg in configs:
             doc.append("fields_config", cfg)
